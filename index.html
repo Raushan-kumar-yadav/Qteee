@@ -235,7 +235,7 @@
       <div><span class="label">Development</span><b>~1 year</b></div>
       <div><span class="label">Lines of C++</span><b>114k</b></div>
       <div><span class="label">Commits</span><b>467</b></div>
-      <div><span class="label">4K60 playback</span><b>58.5 fps</b></div>
+      <div><span class="label">4K60 playback</span><b>~4 ms/frame</b></div>
     </div>
 
     <section id="workspaces">
@@ -293,17 +293,17 @@
     <section id="performance">
       <div class="head reveal">
         <div><span class="label">Performance</span><h2>4K at 60 fps<br>on a laptop.</h2></div>
-        <p>Ten seconds of playback of a 60 fps timeline on an NVIDIA RTX 3050 Laptop GPU, with the same build you can download.</p>
+        <p>Ten seconds of playback of a 60 fps timeline on an NVIDIA RTX 3050 Laptop GPU, measured on the development build.</p>
       </div>
       <div class="perf reveal">
         <div class="row headrow"><span class="label">Timeline</span><span class="label">Time per frame</span><span class="label" style="text-align:right">Frames</span><span class="label" style="text-align:right">ms</span></div>
-        <div class="row"><span>1080p60 H.264</span><div class="track"><div class="bar" style="width:10%"></div><div class="budget"></div></div><span class="num dim">58.4 fps</span><span class="num">2.0</span></div>
-        <div class="row"><span>4K60 H.264</span><div class="track"><div class="bar" style="width:33%"></div><div class="budget"></div></div><span class="num dim">58.5 fps</span><span class="num">6.6</span></div>
-        <div class="row"><span>4K60 HEVC</span><div class="track"><div class="bar" style="width:33%"></div><div class="budget"></div></div><span class="num dim">58.7 fps</span><span class="num">6.6</span></div>
-        <div class="row"><span>4K60, two layers</span><div class="track"><div class="bar over" style="width:93.5%"></div><div class="budget"></div></div><span class="num dim">53.5 fps</span><span class="num">18.7</span></div>
+        <div class="row"><span>1080p60 H.264</span><div class="track"><div class="bar" style="width:14%"></div><div class="budget"></div></div><span class="num dim">58.7 fps</span><span class="num">2.8</span></div>
+        <div class="row"><span>4K60 H.264</span><div class="track"><div class="bar" style="width:19%"></div><div class="budget"></div></div><span class="num dim">57.4 fps</span><span class="num">3.8</span></div>
+        <div class="row"><span>4K60 HEVC</span><div class="track"><div class="bar" style="width:19%"></div><div class="budget"></div></div><span class="num dim">58.3 fps</span><span class="num">3.8</span></div>
+        <div class="row"><span>4K60, two layers</span><div class="track"><div class="bar" style="width:26%"></div><div class="budget"></div></div><span class="num dim">57.4 fps</span><span class="num">5.2</span></div>
         <div class="note">
           <span class="key"><i></i>16.7 ms frame budget at 60 fps</span>
-          <span>Stacked 4K layers are over budget for now. Decoding each layer is the bottleneck, and it's next.</span>
+          <span>Four stacked 4K layers don't hold 60 fps yet, and the preview download is slower for now. Both are next.</span>
         </div>
       </div>
     </section>

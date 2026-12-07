@@ -33,14 +33,14 @@ About 114k lines of C++ and 17k lines of QML, in 467 commits.
 
 ## Performance
 
-Measured with Qteee's playback benchmark on an **RTX 3050 Laptop GPU**: 10 seconds of steady playback of a 60 fps timeline, using the same Release build as the download.
+Measured with Qteee's playback benchmark on an **RTX 3050 Laptop GPU** using the development build: 10 seconds of steady playback of a 60 fps timeline. The preview download is slower for now.
 
 | Timeline | Frames shown | Avg time per frame |
 |---|---|---|
-| 1080p60 H.264, 1 layer | 58.4 fps | 2.0 ms |
-| 4K60 H.264, 1 layer | 58.5 fps | 6.6 ms |
-| 4K60 HEVC, 1 layer | 58.7 fps | 6.6 ms |
-| 4K60 H.264, 2 stacked layers | 53.5 fps | 18.7 ms |
+| 1080p60 H.264, 1 layer | 58.7 fps | 2.8 ms |
+| 4K60 H.264, 1 layer | 57.4 fps | 3.8 ms |
+| 4K60 HEVC, 1 layer | 58.3 fps | 3.8 ms |
+| 4K60 H.264, 2 stacked layers | 57.4 fps | 5.2 ms |
 
 ## In progress
 
