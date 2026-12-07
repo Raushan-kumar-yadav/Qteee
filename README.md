@@ -41,7 +41,7 @@ Measured with Qteee's playback benchmark on an **RTX 3050 Laptop GPU**: 10 secon
 
 ## 🔒 Why is the source private?
 
-Qteee is more than a year of solo work: evenings, weekends and a lot of rewrites, from a blank Vulkan window to a full editor with its own renderer, animation engine and six workspaces. Because so much of my time is in it, I'm not ready to make the source public yet.
+Qteee is about a year of solo work: evenings, weekends and a lot of rewrites, from a blank Vulkan window to a full editor with its own renderer, animation engine and six workspaces. Because so much of my time is in it, I'm not ready to make the source public yet.
 
 The full source lives in a private repository: **[Raushan-kumar-yadav/QteeeVulkan](https://github.com/Raushan-kumar-yadav/QteeeVulkan)** (visible to collaborators only).
 
