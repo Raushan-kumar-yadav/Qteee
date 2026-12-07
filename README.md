@@ -2,7 +2,7 @@
 
 **A native video editor and motion-graphics studio, built from scratch in C++ and Vulkan.**
 
-**Website:** https://raushan-kumar-yadav.github.io/Qteee/
+**Website:** https://qteee.vercel.app
 **Download (Windows, portable):** [latest release](../../releases/latest)
 
 ![Qteee Studio workspace](assets/qteee-studio.png)
