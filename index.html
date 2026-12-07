@@ -7,306 +7,216 @@
 <meta name="description" content="Qteee is a native video editor and motion-graphics studio built from scratch in C++ and Vulkan by Roshan Kumar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0b10;
-    --bg-2: #11131b;
-    --card: #151826;
-    --line: #23273a;
-    --text: #e8eaf2;
-    --muted: #9aa0b8;
-    --accent: #7c5cff;
-    --accent-2: #22d3ee;
-    --ok: #34d399;
-    --radius: 14px;
+    --bg: #fafaf9;
+    --text: #111111;
+    --muted: #6b6b6b;
+    --line: #e6e6e3;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+    font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
   }
-  a { color: inherit; }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-  /* Nav */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(10, 11, 16, 0.8);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+  header.top { padding: 28px 0; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; }
+  .name { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+  .tag { color: var(--muted); font-size: 14px; }
+
+  .intro { padding: 72px 0 48px; max-width: 720px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 600; margin: 0 0 20px; }
+  .intro p { font-size: 18px; color: var(--muted); margin: 0 0 32px; }
+  .actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .button {
+    display: inline-block; padding: 11px 20px; border-radius: 8px;
+    background: var(--text); color: var(--bg); text-decoration: none;
+    font-weight: 500; font-size: 15px;
   }
-  nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
-  .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; }
-  .brand span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  nav .links { display: flex; gap: 20px; margin-left: auto; font-size: 14px; color: var(--muted); }
-  nav .links a { text-decoration: none; }
-  nav .links a:hover { color: var(--text); }
+  .button:hover { background: #333; }
+  .button.outline { background: transparent; color: var(--text); border: 1px solid #cfcfcb; }
+  .button.outline:hover { border-color: var(--text); background: transparent; }
+  .small { font-size: 14px; color: var(--muted); }
 
-  /* Buttons */
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 13px 22px; border-radius: 10px;
-    font-weight: 600; font-size: 15px; text-decoration: none;
-    border: 1px solid var(--line); background: var(--card);
-    transition: transform .15s, border-color .15s, background .15s;
-  }
-  .btn:hover { transform: translateY(-1px); border-color: #3a4060; }
-  .btn.primary { background: linear-gradient(90deg, var(--accent), #5b8cff); border-color: transparent; color: #fff; }
-  .btn small { font-weight: 500; opacity: .75; }
-  .btn svg { width: 18px; height: 18px; flex: none; }
+  .shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #1b1b1b; }
+  .facts { margin: 20px 0 0; color: var(--muted); font-size: 14px; }
 
-  /* Hero */
-  .hero { padding: 80px 0 40px; text-align: center; position: relative; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; inset: -200px 0 auto 0; height: 600px; z-index: -1;
-    background: radial-gradient(600px 300px at 50% 40%, rgba(124, 92, 255, .25), transparent 70%),
-                radial-gradient(500px 260px at 70% 60%, rgba(34, 211, 238, .12), transparent 70%);
-  }
-  .pill {
-    display: inline-flex; gap: 8px; align-items: center;
-    padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
-    font-size: 13px; color: var(--muted); background: var(--bg-2);
-  }
-  .pill b { color: var(--ok); font-weight: 600; }
-  h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 22px auto 18px; max-width: 900px; }
-  h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 auto 32px; }
-  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .shot {
-    margin: 56px auto 0; border-radius: var(--radius); overflow: hidden;
-    border: 1px solid var(--line);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(124, 92, 255, .08);
-  }
+  section { border-top: 1px solid var(--line); margin-top: 96px; padding-top: 40px; display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
+  section > h2 { font-size: 15px; font-weight: 600; margin: 0; letter-spacing: -0.005em; }
+  section .body > p:first-child { margin-top: 0; }
+  section p { margin: 0 0 16px; }
+  .muted { color: var(--muted); }
 
-  /* Stats */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 56px 0 0; }
-  .stat { background: var(--bg-2); padding: 22px 20px; text-align: center; }
-  .stat .n { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
-  .stat .l { font-size: 13px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 28px; margin-top: 8px; }
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; font-size: 15px; }
+  figcaption b { font-weight: 600; }
+  figcaption span { color: var(--muted); }
 
-  section { padding: 80px 0 0; }
-  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
-  .sub { color: var(--muted); margin: 0 0 36px; max-width: 680px; }
-  .eyebrow { font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 12px; }
+  ul.plain { margin: 0; padding: 0; list-style: none; }
+  ul.plain li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  ul.plain li:first-child { padding-top: 0; }
+  ul.plain li:last-child { border-bottom: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  h3 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 0 0 12px; }
 
-  /* Workspaces */
-  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .tab { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .tab img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); background: #000; }
-  .tab .body { padding: 16px 18px 18px; }
-  .tab h3 { margin: 0 0 4px; font-size: 17px; }
-  .tab p { margin: 0; font-size: 14px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 500; font-size: 13px; color: var(--muted); }
+  th:not(:first-child), td:not(:first-child) { text-align: right; }
 
-  /* Engine */
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-  .card h3 { margin: 0 0 10px; font-size: 17px; }
-  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
-  .card li { margin: 4px 0; }
-  .card li b { color: var(--text); font-weight: 600; }
+  .repo { margin: 28px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .repo code { font: 500 14px ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .repo .actions { gap: 16px; }
 
-  /* Performance table */
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 500; font-size: 13px; }
-  td.num { font-family: "JetBrains Mono", monospace; }
-  .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  ol.steps { margin: 0 0 28px; padding-left: 20px; }
+  ol.steps li { margin: 0 0 10px; padding-left: 4px; }
+  code { font: 14px ui-monospace, "Cascadia Code", Consolas, monospace; }
 
-  /* Private source */
-  .private { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; background: linear-gradient(135deg, rgba(124, 92, 255, .12), rgba(34, 211, 238, .06)); border: 1px solid var(--line); border-radius: 20px; padding: 40px; }
-  .private p { color: #c9cde0; margin: 0 0 14px; }
-  .repo { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-  .repo .name { font-family: "JetBrains Mono", monospace; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .badge { font: 600 11px/1 Inter, sans-serif; padding: 4px 8px; border-radius: 999px; border: 1px solid #f59e0b55; color: #fbbf24; background: #f59e0b14; }
-  .repo .meta { color: var(--muted); font-size: 13px; margin: 8px 0 16px; }
-  .repo .btn { width: 100%; justify-content: center; margin-top: 8px; }
+  footer { margin-top: 120px; border-top: 1px solid var(--line); padding: 28px 0 48px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
 
-  /* Steps */
-  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: 12px; }
-  .step h3 { margin: 0 0 6px; font-size: 16px; }
-  .step p { margin: 0; color: var(--muted); font-size: 14px; }
-  code { font: 500 13px "JetBrains Mono", monospace; background: #0d0f17; border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; }
-
-  footer { margin-top: 100px; border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
-
-  @media (max-width: 860px) {
-    .tabs, .steps { grid-template-columns: 1fr 1fr; }
-    .grid2, .private { grid-template-columns: 1fr; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .private { padding: 26px; }
-  }
-  @media (max-width: 560px) {
-    nav .links { display: none; }
-    .tabs, .steps { grid-template-columns: 1fr; }
-    .hero { padding-top: 56px; }
-    th:nth-child(3), td:nth-child(3) { display: none; }
+  @media (max-width: 780px) {
+    section { grid-template-columns: 1fr; gap: 20px; margin-top: 72px; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .cols ul + h3 { margin-top: 28px; }
+    .intro { padding-top: 40px; }
   }
 </style>
 </head>
 <body>
 
-<nav>
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><span>Qteee</span></a>
-    <div class="links">
-      <a href="#workspaces">Workspaces</a>
-      <a href="#engine">Engine</a>
-      <a href="#performance">Performance</a>
-      <a href="#source">Source code</a>
-      <a href="#download">Download</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <span class="pill"><b>●</b> Windows preview build available</span>
-    <h1>A native video editor, <span class="grad">built from scratch</span> in C++ and Vulkan</h1>
-    <p class="lead">Qteee combines editing, After Effects-style motion graphics, Resolve-style color grading, audio effects and image layers in one GPU-accelerated app. No game engine, no Electron, and no editing SDK.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/Raushan-kumar-yadav/Qteee/releases/latest">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-        Download for Windows <small>portable .zip</small>
-      </a>
-      <a class="btn" href="#source">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
-        Source code (private)
-      </a>
-    </div>
-    <div class="shot"><img src="assets/qteee-studio.png" alt="Qteee's Studio workspace: viewer, layer stack and keyframe timeline" width="1920" height="1009"></div>
-
-    <div class="stats">
-      <div class="stat"><div class="n">~1 year</div><div class="l">of solo development</div></div>
-      <div class="stat"><div class="n">114k+</div><div class="l">lines of C++</div></div>
-      <div class="stat"><div class="n">467</div><div class="l">commits</div></div>
-      <div class="stat"><div class="n">~58 fps</div><div class="l">4K60 playback on a laptop RTX 3050</div></div>
-    </div>
+    <span class="name">Qteee</span>
+    <span class="tag">Preview for Windows</span>
   </div>
 </header>
 
-<section id="workspaces">
-  <div class="wrap">
-    <div class="eyebrow">Workspaces</div>
-    <h2>Six tools in one editor</h2>
-    <p class="sub">Each tab is a full workspace on the same project, timeline and GPU renderer.</p>
-    <div class="tabs">
-      <div class="tab"><img src="assets/qteee-media.png" alt="Media tab" loading="lazy"><div class="body"><h3>Media</h3><p>Multi-track editing with trimming, splitting, transitions, markers and real-time playback.</p></div></div>
-      <div class="tab"><img src="assets/qteee-studio.png" alt="Studio tab" loading="lazy"><div class="body"><h3>Studio</h3><p>After Effects-style compositions: layers, keyframes, a graph editor, masks, track mattes, precomps, text animators and JavaScript expressions.</p></div></div>
-      <div class="tab"><img src="assets/qteee-color.png" alt="Color tab" loading="lazy"><div class="body"><h3>Color</h3><p>Resolve-style grading with color wheels, curves, qualifiers, windows and live scopes.</p></div></div>
-      <div class="tab"><img src="assets/qteee-audio.png" alt="Audio tab" loading="lazy"><div class="body"><h3>Audio</h3><p>Mixer and effects rack: EQ, dynamics, reverb, delay, chorus, denoise, de-hum, de-reverb and more.</p></div></div>
-      <div class="tab"><img src="assets/qteee-image.png" alt="Image tab" loading="lazy"><div class="body"><h3>Image</h3><p>Photoshop-style image comps with pixel layers, brushes, shapes, clipping masks and history.</p></div></div>
-      <div class="tab"><img src="assets/qteee-export.png" alt="Export tab" loading="lazy"><div class="body"><h3>Export</h3><p>FFmpeg encoding with audio mixdown, straight from the render graph.</p></div></div>
+<main class="wrap">
+
+  <div class="intro">
+    <h1>A video editor written from scratch in C++ and Vulkan.</h1>
+    <p>Editing, motion graphics, color grading, audio and image layers in one native app, drawn by its own GPU renderer. No game engine, no Electron, no editing SDK.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/Raushan-kumar-yadav/Qteee/releases/latest">Download for Windows</a>
+      <span class="small">Portable .zip, 106 MB</span>
     </div>
   </div>
-</section>
 
-<section id="engine">
-  <div class="wrap">
-    <div class="eyebrow">Under the hood</div>
-    <h2>Every layer written by hand</h2>
-    <p class="sub">The engine, the renderer and the UI are my own code. Skia, FFmpeg, Qt and QuickJS are libraries it builds on.</p>
-    <div class="grid2">
-      <div class="card">
-        <h3>Rendering</h3>
-        <ul>
-          <li><b>Vulkan</b> render pipeline with Skia on the GPU, and Vulkan Memory Allocator for memory</li>
-          <li><b>Hardware decode</b> through FFmpeg (D3D11VA), on a separate decode scheduler</li>
-          <li><b>Two-tier GPU/CPU frame cache</b>, so scrubbing and replay don't decode again</li>
-          <li><b>SDF / MSDF text</b> rendering, shape layers, Lottie and SVG</li>
-          <li>Effects written in SkSL, with motion blur and 3D camera layers</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Editing engine</h3>
-        <ul>
-          <li><b>Keyframe animation</b> with a Bézier solver and a graph / curve editor</li>
-          <li><b>Command-pattern undo/redo</b> across every edit, on a dedicated edit thread</li>
-          <li><b>Expression engine</b> on QuickJS, After Effects-style</li>
-          <li>Project save, autosave and clip archive</li>
-          <li><b>Agent API</b>, so an LLM can edit the timeline through tool calls</li>
-        </ul>
+  <div class="shot"><img src="assets/qteee-studio.png" alt="Qteee's Studio workspace: viewer, layer stack and keyframe timeline" width="1920" height="1009"></div>
+  <p class="facts">About a year of solo work. 114k lines of C++ and 467 commits.</p>
+
+  <section>
+    <h2>Workspaces</h2>
+    <div class="body">
+      <p class="muted">Six workspaces share one project, one timeline and one renderer.</p>
+      <div class="grid">
+        <figure><div class="shot"><img src="assets/qteee-media.png" alt="Media workspace" loading="lazy" width="1920" height="1009"></div>
+          <figcaption><b>Media.</b> <span>Multi-track editing with trimming, splitting, transitions, markers and real-time playback.</span></figcaption></figure>
+        <figure><div class="shot"><img src="assets/qteee-studio.png" alt="Studio workspace" loading="lazy" width="1920" height="1009"></div>
+          <figcaption><b>Studio.</b> <span>Compositions with keyframes, a graph editor, masks, track mattes, precomps, text animators and expressions.</span></figcaption></figure>
+        <figure><div class="shot"><img src="assets/qteee-color.png" alt="Color workspace" loading="lazy" width="1920" height="1009"></div>
+          <figcaption><b>Color.</b> <span>Color wheels, curves, qualifiers, windows and live scopes.</span></figcaption></figure>
+        <figure><div class="shot"><img src="assets/qteee-audio.png" alt="Audio workspace" loading="lazy" width="1920" height="1009"></div>
+          <figcaption><b>Audio.</b> <span>A mixer and effects rack with EQ, dynamics, reverb, delay, denoise and de-hum.</span></figcaption></figure>
+        <figure><div class="shot"><img src="assets/qteee-image.png" alt="Image workspace" loading="lazy" width="1920" height="1009"></div>
+          <figcaption><b>Image.</b> <span>Pixel layers, brushes, shapes, clipping masks and history.</span></figcaption></figure>
+        <figure><div class="shot"><img src="assets/qteee-export.png" alt="Export workspace" loading="lazy" width="1920" height="1009"></div>
+          <figcaption><b>Export.</b> <span>FFmpeg encoding with audio mixdown, straight from the render graph.</span></figcaption></figure>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="performance">
-  <div class="wrap">
-    <div class="eyebrow">Measured, not estimated</div>
-    <h2>Real-time playback on a laptop GPU</h2>
-    <p class="sub">Measured with Qteee's own playback benchmark on an <b>NVIDIA RTX 3050 Laptop GPU (4 GB)</b>: 10 seconds of steady-state playback of a 60 fps timeline in the viewer, using the same Release build you can download below.</p>
-    <div class="card" style="padding:8px 10px">
+  <section>
+    <h2>Engine</h2>
+    <div class="body">
+      <p class="muted">The engine, renderer and UI are my own code, built on Qt, Skia, FFmpeg and QuickJS.</p>
+      <div class="cols">
+        <div>
+          <h3>Rendering</h3>
+          <ul class="plain">
+            <li>Vulkan pipeline with Skia on the GPU</li>
+            <li>Hardware decode through FFmpeg and D3D11VA</li>
+            <li>GPU and CPU frame cache for instant scrubbing</li>
+            <li>SDF text, shape layers, Lottie and SVG</li>
+            <li>SkSL effects, motion blur and 3D camera layers</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Editing</h3>
+          <ul class="plain">
+            <li>Keyframes with a Bézier solver and graph editor</li>
+            <li>Undo and redo for every edit, on its own thread</li>
+            <li>Expressions in JavaScript, on QuickJS</li>
+            <li>Project files, autosave and crash recovery</li>
+            <li>An agent API, so an LLM can edit the timeline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Performance</h2>
+    <div class="body">
+      <p class="muted">Ten seconds of playback of a 60 fps timeline on an NVIDIA RTX 3050 Laptop GPU, with the same build you can download.</p>
       <table>
-        <thead><tr><th>Timeline</th><th>Frames shown</th><th>Avg time per frame</th></tr></thead>
+        <thead><tr><th>Timeline</th><th>Frames shown</th><th>Time per frame</th></tr></thead>
         <tbody>
-          <tr><td>1080p60 H.264, 1 layer</td><td class="num">58.4 fps</td><td class="num">2.0 ms</td></tr>
-          <tr><td>4K60 H.264, 1 layer</td><td class="num">58.5 fps</td><td class="num">6.6 ms</td></tr>
-          <tr><td>4K60 HEVC, 1 layer</td><td class="num">58.7 fps</td><td class="num">6.6 ms</td></tr>
-          <tr><td>4K60 H.264, 2 stacked layers</td><td class="num">53.5 fps</td><td class="num">18.7 ms</td></tr>
+          <tr><td>1080p60 H.264</td><td>58.4 fps</td><td>2.0 ms</td></tr>
+          <tr><td>4K60 H.264</td><td>58.5 fps</td><td>6.6 ms</td></tr>
+          <tr><td>4K60 HEVC</td><td>58.7 fps</td><td>6.6 ms</td></tr>
+          <tr><td>4K60 H.264, two layers</td><td>53.5 fps</td><td>18.7 ms</td></tr>
         </tbody>
       </table>
+      <p class="small" style="margin-top:14px">Stacked 4K layers don't hold 60 fps yet. Decoding and uploading each layer is the bottleneck, and it's next on the list.</p>
     </div>
-    <p class="note">Stacked 4K layers don't hold a full 60 fps yet, because decoding and uploading every layer becomes the bottleneck. That's next on the list.</p>
-  </div>
-</section>
+  </section>
 
-<section id="source">
-  <div class="wrap">
-    <div class="private">
-      <div>
-        <div class="eyebrow">Why is the source private?</div>
-        <h2>A year of work, kept close for now</h2>
-        <p>Qteee is about a year of solo work: evenings, weekends and a lot of rewrites, from a blank Vulkan window to a full editor with its own renderer, animation engine and six workspaces.</p>
-        <p>Because so much of my time is in it, I'm not ready to make the source public yet. You can still download the app and try it, and the full repository exists below.</p>
-        <p>If you're a <b>recruiter, interviewer or engineer</b> who wants to review the code, email me and I'll give you read access.</p>
-      </div>
+  <section>
+    <h2>Source code</h2>
+    <div class="body">
+      <p>Qteee is about a year of my own work: evenings, weekends and many rewrites, from a blank Vulkan window to a full editor with its own renderer, animation engine and six workspaces.</p>
+      <p>Because so much of my time is in it, I'm keeping the source private for now. You can still download the app and try it.</p>
+      <p class="muted">If you're a recruiter, interviewer or engineer and want to read the code, email me and I'll give you access.</p>
       <div class="repo">
-        <div class="name">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
-          Raushan-kumar-yadav / QteeeVulkan <span class="badge">Private</span>
+        <div><code>Raushan-kumar-yadav/QteeeVulkan</code> <span class="small">&nbsp;Private</span></div>
+        <div class="actions">
+          <a class="small" href="https://github.com/Raushan-kumar-yadav/QteeeVulkan">Open repository</a>
+          <a class="button outline" href="mailto:raushankumar911316@gmail.com?subject=Qteee%20source%20access%20request">Request access</a>
         </div>
-        <div class="meta">C++ · QML · Vulkan · 467 commits</div>
-        <a class="btn primary" href="mailto:raushankumar911316@gmail.com?subject=Qteee%20source%20access%20request">Request read access</a>
-        <a class="btn" href="https://github.com/Raushan-kumar-yadav/QteeeVulkan">Open repository (collaborators only)</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="download">
-  <div class="wrap">
-    <div class="eyebrow">Try it</div>
-    <h2>Run it on your own PC</h2>
-    <p class="sub">The portable build needs no installer. Unzip it and run. It's a preview build, so expect rough edges.</p>
-    <div class="steps">
-      <div class="step"><h3>Download</h3><p>Get <code>Qteee-portable-win64.zip</code> from the <a href="https://github.com/Raushan-kumar-yadav/Qteee/releases/latest">latest release</a>.</p></div>
-      <div class="step"><h3>Unzip</h3><p>Extract it anywhere, such as your Desktop. Keep all the files together in the folder.</p></div>
-      <div class="step"><h3>Run</h3><p>Open <code>Qteee.exe</code>. If SmartScreen warns you, click <b>More info → Run anyway</b>. The app isn't code-signed yet.</p></div>
+  <section>
+    <h2>Try it</h2>
+    <div class="body">
+      <ol class="steps">
+        <li>Download <code>Qteee-portable-win64.zip</code> from the <a href="https://github.com/Raushan-kumar-yadav/Qteee/releases/latest">latest release</a>.</li>
+        <li>Extract it anywhere and keep the files together.</li>
+        <li>Run <code>Qteee.exe</code>. If SmartScreen warns you, choose More info, then Run anyway. The app isn't code-signed yet.</li>
+      </ol>
+      <p class="small">Needs Windows 10 or 11 (64-bit) and a GPU with Vulkan 1.2 and a current driver. 8 GB of RAM or more is recommended for 4K. This is a preview, so expect rough edges.</p>
     </div>
-    <div class="card" style="margin-top:18px">
-      <h3>Requirements</h3>
-      <ul>
-        <li>Windows 10 or 11, 64-bit</li>
-        <li>A GPU with <b>Vulkan 1.2</b> and an up-to-date driver (NVIDIA, AMD or Intel)</li>
-        <li>8 GB RAM or more recommended for 4K footage</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
+
+</main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Roshan Kumar · Qteee is proprietary software. All rights reserved.</span>
-    <span><a href="https://github.com/Raushan-kumar-yadav">GitHub</a></span>
+    <span>© 2026 Roshan Kumar. All rights reserved.</span>
+    <a href="https://github.com/Raushan-kumar-yadav">GitHub</a>
   </div>
 </footer>
 

@@ -2,8 +2,8 @@
 
 **A native video editor and motion-graphics studio, built from scratch in C++ and Vulkan.**
 
-🌐 **Website:** https://raushan-kumar-yadav.github.io/Qteee/
-⬇️ **Download (Windows, portable):** [latest release](../../releases/latest)
+**Website:** https://raushan-kumar-yadav.github.io/Qteee/
+**Download (Windows, portable):** [latest release](../../releases/latest)
 
 ![Qteee Studio workspace](assets/qteee-studio.png)
 
@@ -39,7 +39,7 @@ Measured with Qteee's playback benchmark on an **RTX 3050 Laptop GPU**: 10 secon
 | 4K60 HEVC, 1 layer | 58.7 fps | 6.6 ms |
 | 4K60 H.264, 2 stacked layers | 53.5 fps | 18.7 ms |
 
-## 🔒 Why is the source private?
+## Why the source is private
 
 Qteee is about a year of solo work: evenings, weekends and a lot of rewrites, from a blank Vulkan window to a full editor with its own renderer, animation engine and six workspaces. Because so much of my time is in it, I'm not ready to make the source public yet.
 
