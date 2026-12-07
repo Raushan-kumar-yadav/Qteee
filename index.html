@@ -34,6 +34,12 @@
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
   .label { font: 500 12px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
 
+  /* Development notice */
+  .notice { border-bottom: 1px solid var(--line); background: #0d0b0a; font: 400 13px/1.5 var(--mono); color: var(--muted); }
+  .notice .wrap { display: flex; align-items: center; justify-content: center; gap: 10px; padding-top: 10px; padding-bottom: 10px; text-align: center; }
+  .notice i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  .notice b { color: var(--text); font-weight: 500; }
+
   /* Header */
   .top { position: sticky; top: 0; z-index: 20; background: rgba(3, 3, 3, 0.72); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--line); }
   .top .wrap { height: 60px; display: flex; align-items: center; justify-content: space-between; }
@@ -108,6 +114,17 @@
   .key { display: inline-flex; align-items: center; gap: 8px; }
   .key i { width: 14px; border-top: 1px dashed rgba(255, 255, 255, 0.5); }
 
+  /* In progress */
+  .wip { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .wip-item { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: start; padding: 30px 32px; border-top: 1px solid var(--line); }
+  .wip-item:first-child { border-top: 0; }
+  .wip-item h3 { margin: 0 0 8px; font-size: 21px; font-weight: 500; letter-spacing: -0.02em; }
+  .wip-item p { margin: 0; color: var(--muted); max-width: 640px; }
+  .state { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font: 500 12px/1 var(--mono); color: var(--accent); border: 1px solid rgba(255, 106, 43, 0.35); border-radius: 999px; padding: 7px 11px; }
+  .state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+  .wip-note { margin: 18px 0 0; color: var(--faint); font-size: 14px; }
+
   /* Source */
   .private { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
   .private .text p { color: var(--muted); font-size: 17px; margin: 0 0 18px; }
@@ -154,6 +171,8 @@
     .row .track { grid-column: 1 / -1; grid-row: 2; }
     .row .num.dim { display: none; }
     .steps { grid-template-columns: 1fr; gap: 28px; }
+    .wip-item { grid-template-columns: 1fr; gap: 14px; padding: 24px 22px; }
+    .wip-item .state { grid-row: 1; justify-self: start; }
   }
   @media (max-width: 600px) {
     .wrap { padding: 0 20px; }
@@ -169,6 +188,8 @@
 </head>
 <body>
 
+<div class="notice"><div class="wrap"><i></i><span><b>Under development.</b> The download is a preview build only, and Qteee is a development name.</span></div></div>
+
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#"><span class="mark"></span>Qteee</a>
@@ -183,7 +204,7 @@
   <div class="wrap">
 
     <div class="hero">
-      <div class="status"><i></i>v0.1 preview · Windows</div>
+      <div class="status"><i></i>In development · Preview build for Windows</div>
       <h1>Edit, animate and grade.<br><span>Written from scratch in C++ and Vulkan.</span></h1>
       <div class="hero-foot">
         <p>Qteee is a native video editor with motion graphics, color, audio and image layers in one app, drawn by its own GPU renderer.</p>
@@ -276,6 +297,28 @@
       </div>
     </section>
 
+    <section id="in-progress">
+      <div class="head reveal">
+        <div><span class="label">In progress</span><h2>What I'm building<br>right now.</h2></div>
+        <p>Qteee is still under development. These are the parts being worked on next, so the preview doesn't have them yet.</p>
+      </div>
+      <div class="wip reveal">
+        <div class="wip-item">
+          <div><h3>The Qteee language</h3><p>A scripting language for Qteee, for describing and editing timelines in code.</p></div>
+          <span class="state">In progress</span>
+        </div>
+        <div class="wip-item">
+          <div><h3>Fine-tuned LLMs for Qteee language</h3><p>Fine-tuning language models to write Qteee language, so the built-in agent can edit videos by writing it.</p></div>
+          <span class="state">In progress</span>
+        </div>
+        <div class="wip-item">
+          <div><h3>Stacked 4K layers at 60 fps</h3><p>Faster decoding and upload, so several 4K layers play back at full frame rate.</p></div>
+          <span class="state">In progress</span>
+        </div>
+      </div>
+      <p class="wip-note reveal">"Qteee" is a development name, and the final product may ship under another name.</p>
+    </section>
+
     <section id="source">
       <div class="private">
         <div class="text reveal">
@@ -310,7 +353,7 @@
       <div class="reveal">
         <span class="label">Download</span>
         <h2 style="margin-top:18px">Try it on your PC.</h2>
-        <p>A portable build for Windows. Nothing to install: unzip it and run.</p>
+        <p>A preview build for Windows, for trying Qteee while it's in development. Nothing to install: unzip it and run.</p>
         <div class="actions">
           <a class="btn solid" href="https://github.com/Raushan-kumar-yadav/Qteee/releases/latest">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
@@ -323,7 +366,7 @@
         <div><span class="label">Step 2</span><p><strong>Extract it</strong> anywhere and keep the files together.</p></div>
         <div><span class="label">Step 3</span><p><strong>Run</strong> <code>Qteee.exe</code>. If SmartScreen warns you, choose More info, then Run anyway. The app isn't code-signed yet.</p></div>
       </div>
-      <p class="reqs">Windows 10 or 11, 64-bit · GPU with Vulkan 1.2 · 8 GB RAM or more for 4K · Preview build</p>
+      <p class="reqs">Windows 10 or 11, 64-bit · GPU with Vulkan 1.2 · 8 GB RAM or more for 4K · Preview only, expect rough edges</p>
     </div>
 
   </div>
@@ -331,7 +374,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Roshan Kumar. All rights reserved.</span>
+    <span>© 2026 Roshan Kumar. All rights reserved. Qteee is a development name.</span>
     <a href="https://github.com/Raushan-kumar-yadav">GitHub</a>
   </div>
 </footer>

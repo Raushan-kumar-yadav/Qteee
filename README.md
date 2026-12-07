@@ -2,6 +2,9 @@
 
 **A native video editor and motion-graphics studio, built from scratch in C++ and Vulkan.**
 
+> [!NOTE]
+> **Qteee is under development.** The download is a preview build only, and "Qteee" is a development name, so the final product may ship under another name.
+
 **Website:** https://qteee.vercel.app
 **Download (Windows, portable):** [latest release](../../releases/latest)
 
@@ -39,6 +42,14 @@ Measured with Qteee's playback benchmark on an **RTX 3050 Laptop GPU**: 10 secon
 | 4K60 HEVC, 1 layer | 58.7 fps | 6.6 ms |
 | 4K60 H.264, 2 stacked layers | 53.5 fps | 18.7 ms |
 
+## In progress
+
+These are being worked on now, so the preview build doesn't have them yet:
+
+- **The Qteee language:** a scripting language for Qteee, for describing and editing timelines in code
+- **Fine-tuned LLMs for Qteee language:** fine-tuning language models to write Qteee language, so the built-in agent can edit videos by writing it
+- **Stacked 4K layers at 60 fps:** faster decoding and upload, so several 4K layers play back at full frame rate
+
 ## Why the source is private
 
 Qteee is about a year of solo work: evenings, weekends and a lot of rewrites, from a blank Vulkan window to a full editor with its own renderer, animation engine and six workspaces. Because so much of my time is in it, I'm not ready to make the source public yet.
@@ -55,8 +66,8 @@ The full source lives in a private repository: **[Raushan-kumar-yadav/QteeeVulka
 
 **Requirements:** Windows 10/11 64-bit, a GPU with Vulkan 1.2 and a current driver (NVIDIA, AMD or Intel), 8 GB+ RAM recommended for 4K.
 
-This is a preview build, so expect rough edges.
+This is a preview build of software that's still in development, so expect rough edges.
 
 ---
 
-© 2026 Roshan Kumar. Qteee is proprietary software. All rights reserved. Third-party components (Qt, FFmpeg, Skia and others) are under their own licenses; see `THIRD_PARTY_NOTICES.txt` in the download.
+© 2026 Roshan Kumar. Qteee (a development name) is proprietary software. All rights reserved. Third-party components (Qt, FFmpeg, Skia and others) are under their own licenses; see `THIRD_PARTY_NOTICES.txt` in the download.
