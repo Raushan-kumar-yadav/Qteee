@@ -60,6 +60,12 @@
   .hero { padding: 112px 0 64px; }
   .status { display: inline-flex; align-items: center; gap: 10px; font: 500 13px var(--mono); color: var(--muted); margin-bottom: 28px; }
   .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255, 106, 43, 0.16); }
+  .status-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+  .status-row .status { margin-bottom: 0; }
+  .wip-link { display: inline-flex; align-items: center; gap: 10px; font: 500 13px var(--mono); color: var(--text); border: 1px solid rgba(255, 106, 43, 0.35); background: rgba(255, 106, 43, 0.06); border-radius: 999px; padding: 7px 8px 7px 12px; transition: border-color .2s, background .2s; }
+  .wip-link:hover { border-color: rgba(255, 106, 43, 0.7); background: rgba(255, 106, 43, 0.1); }
+  .wip-link em { font-style: normal; color: var(--accent); }
+  .wip-link span { color: var(--muted); border-left: 1px solid var(--line-2); padding: 0 4px 0 10px; }
   h1 { font-size: clamp(46px, 7.4vw, 96px); line-height: 0.98; letter-spacing: -0.055em; font-weight: 600; margin: 0; max-width: 1000px; }
   h1 span { color: var(--faint); }
   .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 44px; }
@@ -204,10 +210,13 @@
   <div class="wrap">
 
     <div class="hero">
-      <div class="status"><i></i>In development · Preview build for Windows</div>
+      <div class="status-row">
+        <div class="status"><i></i>In development · Preview build for Windows</div>
+        <a class="wip-link" href="#in-progress"><em>Under development:</em> Qteee scripting language + fine-tuned LLM <span>&rarr;</span></a>
+      </div>
       <h1>Edit, animate and grade.<br><span>Written from scratch in C++ and Vulkan.</span></h1>
       <div class="hero-foot">
-        <p>Qteee is a native video editor with motion graphics, color, audio and image layers in one app, drawn by its own GPU renderer.</p>
+        <p>Qteee is a native video editor with motion graphics, color, audio and image layers in one app, drawn by its own GPU renderer. Next up: its own scripting language, with a fine-tuned LLM that writes it.</p>
         <div class="actions">
           <a class="btn solid" href="https://github.com/Raushan-kumar-yadav/Qteee/releases/latest">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
